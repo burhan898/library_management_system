@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>All Books</h2>
+  <table class="tbl">
+    <tr><th>Title</th><th>Author</th><th>Category</th><th>Publisher</th><th>Available</th><th>Total</th><th>Added By</th></tr>
+    {% for b in books %}
+      <tr>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.category_name or '—' }}</td>
+        <td>{{ b.publisher_name or '—' }}</td>
+        <td>{{ b.available_copies }}</td>
+        <td>{{ b.total_copies }}</td>
+        <td>{{ b.added_by or '—' }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

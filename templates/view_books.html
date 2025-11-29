@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Books</h2>
+  <form method="get" action="{{ url_for('view_books') }}" class="inline-form">
+    <input name="q" placeholder="search title or author" value="{{ request.args.get('q','') }}">
+    <button>Search</button>
+  </form>
+
+  <table class="tbl">
+    <tr><th>Title</th><th>Author</th><th>Category</th><th>Publisher</th><th>Available</th><th>Action</th></tr>
+    {% for b in books %}
+      <tr>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.category_name or '—' }}</td>
+        <td>{{ b.publisher_name or '—' }}</td>
+        <td>{{ b.available_copies }}</td>
+        <td>
+          {% if session.get('role') == 'member' and b.available_copies > 0 %}
+            <a class="btn-small" href="{{ url_for('borrow_book', book_id=b.book_id) }}">Borrow</a>
+          {% else %}
+            <span class="muted">—</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

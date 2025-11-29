@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or "LibraryDB" }}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand"><a href="{{ url_for('home') }}">📚 LibraryDB</a></div>
+    <div class="links">
+      {% if session.get('user_id') %}
+        <span>Hello, {{ session.get('name') }} </span>
+        {% if session.get('role') == 'staff' %}
+          <a href="{{ url_for('staff_dashboard') }}">Staff Dashboard</a>
+        {% else %}
+          <a href="{{ url_for('member_dashboard') }}">Dashboard</a>
+        {% endif %}
+        <a href="{{ url_for('view_books') }}">Books</a>
+       
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <small>© 2025 LibraryDB</small>
+  </footer>
+</body>
+</html>

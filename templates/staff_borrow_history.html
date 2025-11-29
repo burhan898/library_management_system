@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Borrow History</h2>
+
+<table border="1" cellpadding="9">
+  <tr>
+    <th>Member Name</th>
+    <th>Book Title</th>
+    <th>Borrow Date</th>
+    <th>Due Date</th>
+    <th>Return Date</th>
+    <th>Status</th>
+    <th>Fine</th>
+    <th>Action</th>
+  </tr>
+
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.member_name }}</td>
+    <td>{{ row.title }}</td>
+    <td>{{ row.borrow_date }}</td>
+    <td>{{ row.due_date }}</td>
+    <td>{{ row.return_date if row.return_date else "—" }}</td>
+    <td>
+      {% if row.returned %}
+        ✅ Returned
+      {% elif row.return_requested %}
+        🕓 Return Requested
+      {% else %}
+        📖 Borrowed
+      {% endif %}
+    </td>
+    <td>{{ row.fine if row.fine else 0 }}</td>
+    <td>
+      {% if row.return_requested and not row.returned %}
+        <a href="{{ url_for('approve_return', borrow_id=row.borrow_id) }}" class="btn btn-success">
+          Approve Return
+        </a>
+      {% else %}
+      _
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

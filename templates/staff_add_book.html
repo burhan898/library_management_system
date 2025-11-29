@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Add Book</h2>
+  <form method="post">
+    <label>Title</label><input name="title" required>
+    <label>Author</label><input name="author" required>
+    <label>Category</label>
+    <select name="category_id">
+      <option value="">-- select --</option>
+      {% for c in categories %}<option value="{{ c[0] }}">{{ c[1] }}</option>{% endfor %}
+    </select>
+    <label>Publisher</label>
+    <select name="publisher_id">
+      <option value="">-- select --</option>
+      {% for p in publishers %}<option value="{{ p[0] }}">{{ p[1] }}</option>{% endfor %}
+    </select>
+    <label>Total copies</label><input name="total_copies" type="number" value="1" min="1">
+    <button type="submit">Add Book</button>
+  </form>
+{% endblock %}

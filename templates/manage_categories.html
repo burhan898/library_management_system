@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Categories</h2>
+  <form method="post" class="inline-form">
+    <input name="category_name" placeholder="New category">
+    <button type="submit">Add</button>
+  </form>
+  <ul class="list">
+    {% for c in categories %}
+      <li>{{ c[1] }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

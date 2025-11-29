@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="hero">
+    <h1>Welcome to Library Management System 📚 </h1>
+    <p>Borrow and return books — simple, fast.</p>
+    {% if not session.get('user_id') %}
+      <p><a class="btn" href="{{ url_for('login') }}">Login</a> <a class="btn outline" href="{{ url_for('register') }}">Register</a></p>
+    {% else %}
+      <p><a class="btn" href="{{ url_for('view_books') }}">View Books</a></p>
+    {% endif %}
+  </div>
+{% endblock %}

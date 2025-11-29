@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Staff Dashboard</h2>
+  <div class="grid">
+
+    <!-- Existing working links (don’t change URLs) -->
+    <a class="card" href="{{ url_for('manage_categories') }}">➕ Manage Categories</a>
+    <a class="card" href="{{ url_for('manage_publishers') }}">➕ Manage Publishers</a>
+    <a class="card" href="{{ url_for('staff_add_book') }}">➕ Add Book</a>
+    <a class="card" href="{{ url_for('staff_view_books') }}">📚 View Books</a>
+    <a class="card" href="{{ url_for('staff_borrow_history') }}">📜 Borrow History</a>
+
+    
+
+  </div>
+{% endblock %}
